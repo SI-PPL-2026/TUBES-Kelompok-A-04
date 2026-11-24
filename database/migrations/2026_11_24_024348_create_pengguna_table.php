@@ -6,20 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('pengguna', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->id('id_pengguna');
+            $table->string('nama_pengguna');
+            $table->string('username_pengguna')->unique();
+            $table->string('password_pengguna');
+            $table->enum('role_pengguna', ['Superadmin', 'Penjaga']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('pengguna');
