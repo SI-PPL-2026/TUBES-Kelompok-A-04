@@ -2,7 +2,7 @@
 
 <div {{ $attributes->merge(['class' => 'ui-table-card']) }}>
     <div class="ui-table-scroll">
-        <table class="ui-table" @if ($minWidth) style="min-width: {{ $minWidth }}px" @endif>
+        <table class="ui-table" @style(["min-width: {$minWidth}px" => $minWidth])>
             @if ($caption)
                 <caption class="sr-only">{{ $caption }}</caption>
             @endif

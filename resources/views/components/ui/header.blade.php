@@ -16,7 +16,7 @@
 <header class="ui-header">
     <div class="ui-header__container">
         <a href="{{ url('/') }}" class="ui-header__brand">
-            <span class="ui-header__logo"><img src="{{ asset('images/logo.png') }}" alt=""></span>
+            <span class="ui-header__logo"><img src="{{ asset('images/logo.svg') }}" alt="Logo Perpustakaan SMP IT"></span>
             <span class="ui-header__name">Perpustakaan SMP IT</span>
         </a>
 

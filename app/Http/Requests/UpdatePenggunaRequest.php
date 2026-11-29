@@ -2,28 +2,31 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use App\Models\Pengguna;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePenggunaRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
+        $idPengguna = $this->route('pengguna');
+
         return [
-            //
+            'nama_pengguna'     => ['required', 'string', 'max:255'],
+            'username_pengguna' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('pengguna', 'username_pengguna')->ignore($idPengguna, 'id_pengguna'),
+            ],
+            'password_pengguna' => ['nullable', 'string', 'min:4'],
+            'role_pengguna'     => ['required', Rule::in([Pengguna::ROLE_SUPERADMIN, Pengguna::ROLE_PENJAGA])],
         ];
     }
 }
