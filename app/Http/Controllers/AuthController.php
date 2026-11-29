@@ -38,7 +38,6 @@ class AuthController extends Controller
             ->where('role_pengguna', $info['role'])
             ->first();
 
-        // Mendukung password yang sudah di-hash (bcrypt) maupun plain-text (seperti di tabel pengguna saat ini)
         $passwordCocok = $pengguna && (
             Hash::check($kredensial['password_pengguna'], $pengguna->password_pengguna)
             || $kredensial['password_pengguna'] === $pengguna->password_pengguna
