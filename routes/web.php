@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\JenisDendaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\AturanController;
+use App\Http\Controllers\Admin\SiswaController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthController::class, 'pilihPeran'])->name('pilih-peran');
@@ -27,8 +29,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
     Route::resource('kategori', KategoriController::class)->except(['create', 'edit', 'show']);
-});
-Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('jenis-denda', JenisDendaController::class)->except(['create', 'edit', 'show']);
+    Route::resource('aturan', AturanController::class)->except(['create', 'edit', 'show']);
+
+    Route::post('siswa/impor', [SiswaController::class, 'impor'])->name('siswa.impor');
+    Route::resource('siswa', SiswaController::class)->except(['create', 'edit', 'show']);
 });
