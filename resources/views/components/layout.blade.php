@@ -1,6 +1,7 @@
 @props([
     'title' => 'Perpustakaan SMP IT Harapan Bunda',
     'polos' => false, // Set true untuk halaman Login
+    'role' => null,
 ])
 
 <!doctype html>
@@ -23,7 +24,7 @@
     @if ($polos)
         {{ $slot }}
     @else
-        <x-navbar />
+        <x-navbar :role="$role" />
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20 py-6">
             {{ $slot }}
         </main>

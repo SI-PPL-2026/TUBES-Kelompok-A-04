@@ -1,50 +1,12 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $buku->judul_buku }} - Perpustakaan SMP IT</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-[#fafafa] text-slate-900 antialiased min-h-screen flex flex-col">
-    <header class="bg-white border-b border-slate-100 sticky top-0 z-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="{{ route('buku.index') }}" class="flex items-center gap-2.5 shrink-0">
-                @if (file_exists(public_path('logo.svg')))
-                    <img src="{{ asset('logo.svg') }}" alt="Logo Perpustakaan SMP IT" class="h-8 w-8 object-contain">
-                @else
-                    <span class="h-8 w-8 rounded-full bg-[#242468] text-white text-xs font-bold flex items-center justify-center">
-                        SMP
-                    </span>
-                @endif
-                <span class="font-bold text-slate-900 tracking-tight">Perpustakaan SMP IT</span>
-            </a>
-
-            <nav class="hidden lg:flex items-center gap-6 text-sm text-slate-500">
-                <a href="{{ url('/dashboard') }}" class="hover:text-slate-900 transition">Dashboard</a>
-                <a href="{{ route('buku.index') }}" class="font-semibold text-[#242468]">Buku</a>
-                <a href="{{ url('/admin/kategori') }}" class="hover:text-slate-900 transition">Kategori</a>
-                <span class="cursor-default text-slate-400">Siswa</span>
-                <span class="cursor-default text-slate-400">Pengguna</span>
-                <a href="{{ url('/admin/jenis-denda') }}" class="hover:text-slate-900 transition">Jenis Denda</a>
-                <span class="cursor-default text-slate-400">Aturan</span>
-            </nav>
-
-            <div class="text-right leading-tight shrink-0">
-                <div class="text-xs font-semibold text-slate-900">Admin Perpustakaan</div>
-                <div class="text-[11px] text-slate-400">Superadmin</div>
-            </div>
-        </div>
-    </header>
-
+<x-layout role="superadmin" :title="$buku->judul_buku . ' - Perpustakaan SMP IT'">
     @php
-        $kategoriMap = collect($kategoriList)->keyBy('id');
-        $katInfo = $buku->id_kategori ? ($kategoriMap->get((int) $buku->id_kategori) ?? null) : null;
+        $kategoriMap = collect($kategoriList)->keyBy(fn ($kat) => (string) $kat['id']);
+        $katInfo = filled($buku->id_kategori) ? $kategoriMap->get((string) $buku->id_kategori) : null;
         $totalUnit = $buku->items_count > 0 ? $buku->items_count : (int) $buku->stok_buku;
         $tersediaUnit = $buku->items_count > 0 ? $buku->available_items_count : (int) $buku->stok_buku;
     @endphp
 
-    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex-1">
+    <div class="max-w-6xl mx-auto">
         @if (session('success'))
             <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                 {{ session('success') }}
@@ -69,19 +31,22 @@
 
             <div class="flex items-center gap-2.5">
                 <a href="{{ route('buku.edit', $buku) }}"
-                   class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition">
+                   class="h-9 inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold leading-none text-slate-800 hover:bg-slate-50 transition">
                     Ubah Detail Buku
                 </a>
-                <button type="button" onclick="openModal('modal-hapus-buku')"
-                        class="rounded-full bg-[#e11d1d] px-5 py-2 text-xs font-semibold text-white hover:bg-red-700 transition">
+                <x-ui.button type="button"
+                             variant="danger"
+                             onclick="openModal('modal-hapus-buku')"
+                             class="h-9 inline-flex items-center justify-center rounded-full bg-[#e11d1d] px-5 text-xs font-semibold leading-none text-white hover:bg-red-700 transition">
                     Hapus
-                </button>
+                </x-ui.button>
             </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div class="md:col-span-4">
-                <div class="rounded-3xl bg-[#b4b7e8] p-6 min-h-[340px] flex flex-col justify-between text-slate-900 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+                <div style="min-height: 410px;"
+                     class="rounded-3xl bg-[#b4b7e8] p-6 flex flex-col justify-between text-slate-900 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
                     <h1 class="text-2xl font-bold leading-snug break-words">
                         {{ $buku->judul_buku }}
                     </h1>
@@ -92,13 +57,13 @@
             </div>
 
             <div class="md:col-span-8 space-y-7">
-                <dl class="rounded-2xl bg-white border border-slate-100 px-5 divide-y divide-slate-100 text-xs">
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-400">Kategori</dt>
-                        <dd class="font-medium text-slate-900">
+                <dl class="rounded-2xl bg-white border border-slate-100 px-6 py-1 divide-y divide-slate-100 text-xs">
+                    <div class="py-3.5 flex items-center">
+                        <dt style="width: 170px; flex: 0 0 170px;" class="text-slate-400">Kategori</dt>
+                        <dd class="flex-1 min-w-0 font-semibold text-slate-900 text-left">
                             @if ($katInfo)
                                 <button type="button" onclick="openModal('modal-info-kategori')"
-                                        class="inline-flex items-center gap-1 text-[#242468] hover:underline">
+                                        class="inline-flex items-center gap-1.5 text-slate-900 hover:text-[#242468] transition">
                                     <span>{{ $katInfo['nama'] }}</span>
                                     <span>&rarr;</span>
                                 </button>
@@ -107,31 +72,32 @@
                             @endif
                         </dd>
                     </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-400">Penerbit</dt>
-                        <dd class="font-medium text-slate-900 text-right">{{ $buku->penerbit_buku ?? '-' }}</dd>
+                    <div class="py-3.5 flex items-center">
+                        <dt style="width: 170px; flex: 0 0 170px;" class="text-slate-400">Penerbit</dt>
+                        <dd class="flex-1 min-w-0 font-semibold text-slate-900 text-left">{{ $buku->penerbit_buku ?? '-' }}</dd>
                     </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-400">Tahun Terbit</dt>
-                        <dd class="font-medium text-slate-900">{{ $buku->tahun_terbit_buku ?? '-' }}</dd>
+                    <div class="py-3.5 flex items-center">
+                        <dt style="width: 170px; flex: 0 0 170px;" class="text-slate-400">Tahun Terbit</dt>
+                        <dd class="flex-1 min-w-0 font-semibold text-slate-900 text-left">{{ $buku->tahun_terbit_buku ?? '-' }}</dd>
                     </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-400">Jumlah Buku</dt>
-                        <dd class="font-medium text-slate-900">{{ $totalUnit }}</dd>
+                    <div class="py-3.5 flex items-center">
+                        <dt style="width: 170px; flex: 0 0 170px;" class="text-slate-400">Jumlah Buku</dt>
+                        <dd class="flex-1 min-w-0 font-semibold text-slate-900 text-left">{{ $totalUnit }}</dd>
                     </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-slate-400">Tersedia</dt>
-                        <dd class="font-semibold {{ $tersediaUnit > 0 ? 'text-emerald-700' : 'text-rose-600' }}">
+                    <div class="py-3.5 flex items-center">
+                        <dt style="width: 170px; flex: 0 0 170px;" class="text-slate-400">Tersedia</dt>
+                        <dd class="flex-1 min-w-0 font-semibold text-left {{ $tersediaUnit > 0 ? 'text-slate-900' : 'text-rose-600' }}">
                             {{ $tersediaUnit }} dari {{ $totalUnit }}
                         </dd>
                     </div>
                 </dl>
 
                 <div>
-                    <div class="flex items-center justify-between gap-4 mb-3">
+                    <div class="flex items-center justify-between gap-4 mb-3 px-1">
                         <h2 class="text-sm font-bold text-slate-900">Buku Terdaftar</h2>
                         <button type="button" onclick="openModal('modal-tambah-item')"
-                                class="inline-flex items-center gap-1 rounded-full bg-[#242468] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1b1b52] transition">
+                                style="color: #242468;"
+                                class="inline-flex items-center gap-1 text-xs font-semibold hover:underline cursor-pointer transition">
                             <span>+</span>
                             <span>Tambah Buku</span>
                         </button>
@@ -169,24 +135,26 @@
                                             {{ $item->tanggal_pembelian ? \Carbon\Carbon::parse($item->tanggal_pembelian)->translatedFormat('d M Y') : '-' }}
                                         </td>
                                         <td class="px-4 py-3.5 text-right whitespace-nowrap">
-                                            <div class="inline-flex items-center gap-1.5">
-                                                <button type="button"
-                                                        data-id="{{ $item->id_item_buku }}"
-                                                        data-kode="{{ $item->kode_buku }}"
-                                                        data-status="{{ $item->status_buku }}"
-                                                        data-tanggal="{{ $item->tanggal_pembelian ? \Carbon\Carbon::parse($item->tanggal_pembelian)->format('Y-m-d') : '' }}"
-                                                        onclick="openEditItemModal(this)"
-                                                        class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 transition">
-                                                    Edit
-                                                </button>
+                                            <div class="inline-flex items-center gap-2">
+                                                <x-ui.icon-button
+                                                    type="button"
+                                                    icon="pencil-simple"
+                                                    :label="'Edit ' . $item->kode_buku"
+                                                    data-id="{{ $item->id_item_buku }}"
+                                                    data-kode="{{ $item->kode_buku }}"
+                                                    data-status="{{ $item->status_buku }}"
+                                                    data-tanggal="{{ $item->tanggal_pembelian ? \Carbon\Carbon::parse($item->tanggal_pembelian)->format('Y-m-d') : '' }}"
+                                                    onclick="openEditItemModal(this)"
+                                                    class="text-slate-400 hover:text-slate-700 transition" />
 
-                                                <button type="button"
-                                                        data-id="{{ $item->id_item_buku }}"
-                                                        data-kode="{{ $item->kode_buku }}"
-                                                        onclick="openDeleteItemModal(this)"
-                                                        class="inline-flex items-center rounded-lg border border-rose-200 bg-rose-50/60 px-2.5 py-1 text-[11px] font-medium text-rose-600 hover:bg-rose-100 transition">
-                                                    Hapus
-                                                </button>
+                                                <x-ui.icon-button
+                                                    type="button"
+                                                    icon="trash"
+                                                    :label="'Hapus ' . $item->kode_buku"
+                                                    data-id="{{ $item->id_item_buku }}"
+                                                    data-kode="{{ $item->kode_buku }}"
+                                                    onclick="openDeleteItemModal(this)"
+                                                    class="text-rose-500 hover:text-rose-700 transition" />
                                             </div>
                                         </td>
                                     </tr>
@@ -203,34 +171,22 @@
                 </div>
             </div>
         </div>
-    </main>
-
-    {{-- Modal Hapus Detail Buku --}}
-    <div id="modal-hapus-buku" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4">
-        <div class="w-full max-w-md rounded-3xl bg-white p-7 text-center shadow-xl">
-            <div class="mx-auto mb-4 h-11 w-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-sm font-bold">
-                !
-            </div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">Hapus detail buku ini?</h3>
-            <p class="text-xs text-slate-400 mb-6">
-                Jika anda menghapus, maka item buku yang berkaitan dengan detail buku ini juga akan terhapus
-            </p>
-            <form action="{{ route('buku.destroy', $buku) }}" method="POST" class="grid grid-cols-2 gap-3">
-                @csrf
-                @method('DELETE')
-                <button type="button" onclick="closeModal('modal-hapus-buku')"
-                        class="rounded-full border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50">
-                    Batal
-                </button>
-                <button type="submit"
-                        class="rounded-full bg-[#e11d1d] py-2.5 text-xs font-semibold text-white hover:bg-red-700">
-                    Ya, Hapus
-                </button>
-            </form>
-        </div>
     </div>
 
-    {{-- Modal Info Kategori --}}
+    <x-ui.confirm-delete
+        name="modal-hapus-buku"
+        title="Hapus detail buku ini?"
+        description="Jika anda menghapus, maka item buku yang berkaitan dengan detail buku ini juga akan terhapus"
+        :action="route('buku.destroy', $buku)"
+    />
+
+    <x-ui.confirm-delete
+        name="modal-hapus-item"
+        title="Hapus buku ini?"
+        description="Jika anda menghapus, maka item buku tersebut akan permanen terhapus"
+        action=""
+    />
+
     <div id="modal-info-kategori" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4">
         <div class="w-full max-w-md rounded-3xl bg-white p-7 text-center shadow-xl">
             <div class="mx-auto mb-4 h-11 w-11 rounded-full bg-indigo-50 text-[#242468] flex items-center justify-center text-xs font-bold">
@@ -247,7 +203,6 @@
         </div>
     </div>
 
-    {{-- Modal Tambah Item Buku --}}
     <div id="modal-tambah-item" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4">
         <div class="w-full max-w-md rounded-3xl bg-white p-7 shadow-xl">
             <div class="mx-auto mb-3 h-11 w-11 rounded-full bg-indigo-50 text-[#242468] flex items-center justify-center text-sm font-bold">
@@ -286,7 +241,6 @@
         </div>
     </div>
 
-    {{-- Modal Edit Item Buku --}}
     <div id="modal-edit-item" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4">
         <div class="w-full max-w-md rounded-3xl bg-white p-7 shadow-xl">
             <div class="mx-auto mb-3 h-11 w-11 rounded-full bg-indigo-50 text-[#242468] flex items-center justify-center text-xs font-bold">
@@ -336,33 +290,9 @@
         </div>
     </div>
 
-    {{-- Modal Hapus Item Buku --}}
-    <div id="modal-hapus-item" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4">
-        <div class="w-full max-w-md rounded-3xl bg-white p-7 text-center shadow-xl">
-            <div class="mx-auto mb-4 h-11 w-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-sm font-bold">
-                !
-            </div>
-            <h3 id="hapus-item-title" class="text-base font-bold text-slate-900 mb-2">Hapus buku ini?</h3>
-            <p class="text-xs text-slate-400 mb-6">
-                Jika anda menghapus, maka item buku tersebut akan permanen terhapus
-            </p>
-            <form id="form-hapus-item" action="" method="POST" class="grid grid-cols-2 gap-3">
-                @csrf
-                @method('DELETE')
-                <button type="button" onclick="closeModal('modal-hapus-item')"
-                        class="rounded-full border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50">
-                    Batal
-                </button>
-                <button type="submit"
-                        class="rounded-full bg-[#e11d1d] py-2.5 text-xs font-semibold text-white hover:bg-red-700">
-                    Ya, Hapus
-                </button>
-            </form>
-        </div>
-    </div>
-
     <script>
         function openModal(id) {
+            window.dispatchEvent(new CustomEvent('open-modal', { detail: id }));
             const el = document.getElementById(id);
             if (!el) return;
             el.classList.remove('hidden');
@@ -370,10 +300,19 @@
         }
 
         function closeModal(id) {
+            window.dispatchEvent(new CustomEvent('close-modal', { detail: id }));
             const el = document.getElementById(id);
             if (!el) return;
             el.classList.add('hidden');
             el.classList.remove('flex');
+        }
+
+        function closeAllModals() {
+            window.dispatchEvent(new CustomEvent('close-all-modals'));
+            document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+                backdrop.classList.add('hidden');
+                backdrop.classList.remove('flex');
+            });
         }
 
         function openEditItemModal(btn) {
@@ -391,10 +330,17 @@
         function openDeleteItemModal(btn) {
             const id = btn.dataset.id;
             const kode = btn.dataset.kode || 'item';
-            const form = document.getElementById('form-hapus-item');
-            form.action = `{{ url('/item-buku') }}/${id}`;
+            const modalEl = document.getElementById('modal-hapus-item');
+            const form = modalEl ? modalEl.querySelector('form') : null;
+            if (form) {
+                form.action = `{{ url('/item-buku') }}/${id}`;
+            }
 
-            document.getElementById('hapus-item-title').textContent = `Hapus buku ${kode} ini?`;
+            const titleEl = modalEl ? modalEl.querySelector('h1, h2, h3, [data-modal-title]') : null;
+            if (titleEl) {
+                titleEl.textContent = `Hapus buku ${kode} ini?`;
+            }
+
             openModal('modal-hapus-item');
         }
 
@@ -402,21 +348,16 @@
             document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
                 backdrop.addEventListener('click', (e) => {
                     if (e.target === backdrop) {
-                        backdrop.classList.add('hidden');
-                        backdrop.classList.remove('flex');
+                        closeAllModals();
                     }
                 });
             });
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
-                    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-                        backdrop.classList.add('hidden');
-                        backdrop.classList.remove('flex');
-                    });
+                    closeAllModals();
                 }
             });
         });
     </script>
-</body>
-</html>
+</x-layout>
