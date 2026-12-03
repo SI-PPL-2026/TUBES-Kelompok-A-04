@@ -1,20 +1,18 @@
 <?php
 
 return [
-
     'superadmin' => [
-        // ['label' => 'Dashboard', 'route' => 'admin.dashboard'],
-        // ['label' => 'Buku', 'route' => 'admin.buku.index'],
-        ['label' => 'Kategori', 'route' => 'admin.kategori.index'],
-        // ['label' => 'Siswa', 'route' => 'admin.siswa.index'],
-        // ['label' => 'Pengguna', 'route' => 'admin.pengguna.index'],
-        ['label' => 'Jenis Denda', 'route' => 'admin.jenis-denda.index'],
-        ['label' => 'Aturan', 'route' => 'admin.aturan.index'],
+        // ['label' => 'Dashboard', 'route' => '...'], // belum ada ->name(...) di routes/web.php
+        ['label' => 'Buku', 'route' => 'admin.buku.index', 'pattern' => 'admin.buku.*'],
+        ['label' => 'Kategori', 'route' => 'admin.kategori.index', 'pattern' => 'admin.kategori.*'],
+        // ['label' => 'Siswa', 'route' => '...'],
+        // ['label' => 'Pengguna', 'route' => '...'],
+        ['label' => 'Jenis Denda', 'route' => 'admin.jenis-denda.index', 'pattern' => 'admin.jenis-denda.*'],
+        ['label' => 'Aturan', 'route' => 'admin.aturan.index', 'pattern' => 'admin.aturan.*'],
     ],
 
     'penjaga' => [
-        // ['label' => 'Peminjaman', 'route' => 'petugas.peminjaman.index'],
-        // ['label' => 'Denda', 'route' => 'petugas.denda.index'],
+        // ['label' => 'Peminjaman', 'route' => '...'],
+        ['label' => 'Denda', 'route' => 'petugas.denda.index', 'pattern' => 'petugas.denda.*'],
     ],
-
 ];
