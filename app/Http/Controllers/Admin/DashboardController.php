@@ -14,7 +14,7 @@ class DashboardController extends Controller
         $mulai = $request->date('start') ?? today()->subMonths(5)->startOfMonth();
         $sampai = $request->date('end') ?? today();
 
-        return view('admin.dashboard', [
+        return view('admin.dashboard.index', [
             'mulai' => $mulai,
             'sampai' => $sampai,
             'rentangCepat' => ContohDashboard::rentangCepat(),

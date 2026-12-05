@@ -1,4 +1,4 @@
-<x-layout role="superadmin" title="Buku - Perpustakaan SMP IT">
+<x-app-layout role="superadmin" title="Buku - Perpustakaan SMP IT">
     <div class="max-w-7xl mx-auto">
         @if (session('success'))
             <div class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
@@ -54,8 +54,8 @@
                                 <span>{{ $item->tahun_terbit_buku ?? '-' }}</span>
                             </div>
 
-                            <div class="rounded-2xl bg-[#b4b7e8] px-5 py-6 min-h-[230px] flex flex-col justify-between text-slate-900">
-                                <h2 class="text-xl font-bold leading-snug break-words">
+                            <div class="rounded-2xl bg-[#b4b7e8] px-5 py-6 min-h-57.5 flex flex-col justify-between text-slate-900">
+                                <h2 class="text-xl font-bold leading-snug wrap-break-word">
                                     {{ $item->judul_buku }}
                                 </h2>
                                 <p class="text-xs text-slate-800/80 mt-6 truncate">
@@ -147,4 +147,4 @@
             });
         });
     </script>
-</x-layout>
+</x-app-layout>
