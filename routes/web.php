@@ -9,6 +9,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\BukuController;
 use App\Http\Controllers\Admin\ItemBukuController;
 use App\Http\Controllers\Petugas\DendaController;
+use App\Http\Controllers\Admin\SiswaController;
+
 Route::get('/', function () {
     return view('dashboard');
 });
@@ -46,8 +48,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('item-buku.destroy');
 
     Route::resource('kategori', KategoriController::class)->except(['create', 'edit', 'show']);
-    Route::resource('jenis-denda', JenisDendaController::class)->except(['create', 'edit', 'show'])->parameters(['jenis-denda' => 'jenisDenda']);;
-    Route::resource('aturan', AturanController::class)->except(['create', 'edit', 'show']);
     Route::resource('jenis-denda', JenisDendaController::class)->except(['create', 'edit', 'show']);
     Route::resource('aturan', AturanController::class)->except(['create', 'edit', 'show']);
 });
@@ -56,4 +56,7 @@ Route::prefix('petugas')->name('petugas.')->group(function () {
     Route::resource('denda', DendaController::class)
         ->except(['create', 'edit', 'show'])
         ->parameters(['denda' => 'denda:id_denda']);
+
+    Route::post('siswa/impor', [SiswaController::class, 'impor'])->name('siswa.impor');
+    Route::resource('siswa', SiswaController::class)->except(['create', 'edit', 'show']);
 });
