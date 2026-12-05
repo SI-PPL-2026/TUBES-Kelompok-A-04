@@ -180,9 +180,9 @@ img {
 .ui-header__logo img {
   position: absolute;
   top: 0;
-  left: -19.82%;
-  width: 149.55%;
-  height: 112.96%;
+  left: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
 }
 .ui-header__name {
