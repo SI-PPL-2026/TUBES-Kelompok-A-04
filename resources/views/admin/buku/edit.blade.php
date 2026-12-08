@@ -1,13 +1,20 @@
 <x-app-layout :nav="config('menu.superadmin')" title="Edit Detail Buku - Perpustakaan SMP IT">
-    <div class="max-w-5xl mx-auto">
+    <div class="w-full max-w-7xl mx-auto">
+        <a href="{{ route('admin.buku.index') }}" class="inline-flex items-center gap-1.5 t-12-regular text-gray mb-4">
+            <span aria-hidden="true">&larr;</span>
+            <span>Kembali ke Buku</span>
+        </a>
+
+        <x-ui.page-header title="Edit Detail Informasi Buku Anda" />
+
         @if (session('success'))
-            <div class="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            <div class="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                 {{ session('success') }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+            <div class="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
                 <ul class="list-disc list-inside space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -16,21 +23,9 @@
             </div>
         @endif
 
-        <div class="mb-5">
-            <a href="{{ route('admin.buku.index') }}"
-                class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition mb-3">
-                <span>&larr;</span>
-                <span>Kembali ke Buku</span>
-            </a>
-
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900">
-                Edit Detail Informasi Buku Anda
-            </h1>
-        </div>
-
-        <div class="rounded-[28px] bg-slate-100/80 p-4 sm:p-6">
+        <div class="ui-section mt-5">
             <form action="{{ route('admin.buku.update', $buku) }}" method="POST"
-                class="rounded-3xl bg-white border border-slate-100 p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-5">
+                class="rounded-3xl bg-white p-6 sm:p-8 space-y-5">
                 @csrf
                 @method('PUT')
 
@@ -41,14 +36,15 @@
                 <div class="ui-field">
                     <label for="judul_buku" class="ui-field__label">Judul</label>
                     <input type="text" id="judul_buku" name="judul_buku"
-                        value="{{ old('judul_buku', $buku->judul_buku) }}" required placeholder="Masukan judul buku"
+                        value="{{ old('judul_buku', $buku->judul_buku) }}" required
+                        placeholder="Masukan judul buku"
                         class="ui-control bg-white @error('judul_buku') ui-control--invalid @enderror">
                     @error('judul_buku')
                         <p class="ui-field__error" role="alert">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <x-ui.field-row class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="ui-field">
                         <label for="id_kategori" class="ui-field__label">Kategori</label>
                         <select id="id_kategori" name="id_kategori" style="padding-left: 1rem; padding-right: 2.5rem;"
@@ -76,9 +72,9 @@
                             <p class="ui-field__error" role="alert">{{ $message }}</p>
                         @enderror
                     </div>
-                </div>
+                </x-ui.field-row>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <x-ui.field-row class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="ui-field">
                         <label for="penerbit_buku" class="ui-field__label">Penerbit (opsional)</label>
                         <input type="text" id="penerbit_buku" name="penerbit_buku"
@@ -100,10 +96,10 @@
                             <p class="ui-field__error" role="alert">{{ $message }}</p>
                         @enderror
                     </div>
-                </div>
+                </x-ui.field-row>
 
                 <div class="pt-3 flex items-center justify-end gap-3">
-                    <x-ui.button variant="secondary" :href="route('admin.buku.show', $buku)">
+                    <x-ui.button variant="secondary" :href="route('admin.buku.index')">
                         Batal
                     </x-ui.button>
                     <x-ui.button variant="primary" type="submit">

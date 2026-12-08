@@ -45,13 +45,13 @@
                     </x-ui.button>
                 </div>
             @else
-                <div id="buku-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div id="buku-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 justify-items-center">
                     @foreach ($buku as $item)
                         @php
                             $totalUnit = $item->items_count > 0 ? $item->items_count : (int) $item->stok_buku;
                             $tersediaUnit = $item->items_count > 0 ? $item->available_items_count : (int) $item->stok_buku;
                         @endphp
-                        <article class="buku-card rounded-3xl bg-white border border-slate-100 p-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-slate-200 transition flex flex-col justify-between"
+                        <article class="buku-card w-full max-w-[302px] h-[350px] rounded-3xl bg-white border border-slate-100 p-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-slate-200 transition flex flex-col justify-between"
                                  data-kategori="{{ $item->id_kategori ?? '' }}"
                                  data-search="{{ mb_strtolower(($item->judul_buku ?? '') . ' ' . ($item->penulis_buku ?? ''), 'UTF-8') }}">
                             <div>
@@ -62,17 +62,17 @@
                                     <span>{{ $item->tahun_terbit_buku ?? '-' }}</span>
                                 </div>
 
-                                <div class="rounded-2xl bg-[#b4b7e8] mx-8 px-5 py-6 min-h-57.5 flex flex-col justify-between text-slate-900 ">
-                                    <h2 class="text-lg font-bold leading-snug wrap-break-word">
+                                <div class="w-[160px] h-[226px] mx-auto rounded-2xl bg-[#b4b7e8] px-4 py-4 flex flex-col justify-between text-slate-900">
+                                    <h2 class="text-base font-bold leading-snug break-words line-clamp-4">
                                         {{ $item->judul_buku }}
                                     </h2>
-                                    <p class="text-xs text-slate-800/80 mt-6 truncate">
+                                    <p class="text-xs text-slate-800/80 mt-4 truncate">
                                         {{ $item->penulis_buku }}
                                     </p>
                                 </div>
                             </div>
 
-                            <div class="pt-4 mt-4 border-t border-slate-100 text-center">
+                            <div class="pt-3 mt-2 border-t border-slate-100 text-center">
                                 <a href="{{ route('admin.buku.show', $item) }}"
                                    class="inline-block text-xs font-medium text-slate-700 hover:text-[#242468] transition">
                                     Lihat detail
