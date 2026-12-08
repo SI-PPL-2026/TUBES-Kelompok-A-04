@@ -51,7 +51,7 @@ class BukuController extends Controller
             Buku::create($validated);
         });
 
-        return redirect()->route('buku.index')
+        return redirect()->route('admin.buku.index')
             ->with('success', 'Data buku berhasil ditambahkan.');
     }
 
@@ -92,7 +92,7 @@ class BukuController extends Controller
 
         $buku->update($validated);
 
-        return redirect()->route('buku.index')
+        return redirect()->route('admin.buku.index')
             ->with('success', 'Detail buku berhasil diperbarui.');
     }
 
@@ -100,7 +100,7 @@ class BukuController extends Controller
     {
         $buku->delete();
 
-        return redirect()->route('buku.index')
+        return redirect()->route('admin.buku.index')
             ->with('success', 'Data buku beserta item bukunya berhasil dihapus.');
     }
 

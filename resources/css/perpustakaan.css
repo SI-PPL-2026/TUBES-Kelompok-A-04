@@ -1,14 +1,14 @@
 /*
- * Perpustakaan SMP IT — UI kit
- * Design tokens + component classes used by resources/views/components/ui/*.blade.php.
- * Import once in resources/css/app.css:  @import './perpustakaan.css';
+- Perpustakaan SMP IT — UI kit
+- Design tokens + component classes used by resources/views/components/ui/*.blade.php.
+- Import once in resources/css/app.css:  @import './perpustakaan.css';
  *
- * Classes ending in .is-hover / .is-focus / .is-active only exist so the
- * documentation can show a state without the pointer. They are safe to ship.
+- Classes ending in .is-hover / .is-focus / .is-active only exist so the
+- documentation can show a state without the pointer. They are safe to ship.
  */
 
 /* ========================================================================
-   1. Tokens
+1. Tokens
    ======================================================================== */
 :root {
   /* Color (names follow the Figma design system) */
@@ -55,73 +55,83 @@
 }
 
 /* ========================================================================
-   2. Base
+2. Base
    ======================================================================== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  /* -2% resolved against each element's own size (an inherited em would freeze at 12px) */
-  letter-spacing: var(--tracking);
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    /* -2% resolved against each element's own size (an inherited em would freeze at 12px) */
+    letter-spacing: var(--tracking);
+  }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--color-gray-soft);
-  color: var(--color-black);
-  font-family: var(--font-family);
-  font-size: 12px;
-  line-height: 18px;
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-gray-soft);
+    color: var(--color-black);
+    font-family: var(--font-family);
+    font-size: 12px;
+    line-height: 18px;
+    -webkit-font-smoothing: antialiased;
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-button {
-  cursor: pointer;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-p,
-h1,
-h2,
-h3 {
-  margin: 0;
-}
-img {
-  display: block;
-}
-:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
-}
-[x-cloak] {
-  display: none !important;
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  p,
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  [x-cloak] {
+    display: none !important;
+  }
 }
 
 /* Typography utilities (named after the Figma text styles) */
-.t-30-semibold { font-size: 30px; font-weight: 600; line-height: normal; }
-.t-28-semibold { font-size: 28px; font-weight: 600; line-height: normal; }
-.t-16-semibold { font-size: 16px; font-weight: 600; line-height: 1.15; }
-.t-16-medium   { font-size: 16px; font-weight: 500; line-height: 1.15; }
-.t-13-semibold { font-size: 13px; font-weight: 600; line-height: normal; }
-.t-12-medium   { font-size: 12px; font-weight: 500; line-height: 18px; }
-.t-12-regular  { font-size: 12px; font-weight: 400; line-height: 18px; }
-.t-10-regular  { font-size: 10px; font-weight: 400; line-height: normal; }
-.text-gray  { color: var(--color-gray); }
-.text-brand { color: var(--color-brand); }
-.text-red   { color: var(--color-red); }
+@layer utilities {
+  .t-30-semibold { font-size: 30px; font-weight: 600; line-height: normal; }
+  .t-28-semibold { font-size: 28px; font-weight: 600; line-height: normal; }
+  .t-16-semibold { font-size: 16px; font-weight: 600; line-height: 1.15; }
+  .t-16-medium   { font-size: 16px; font-weight: 500; line-height: 1.15; }
+  .t-13-semibold { font-size: 13px; font-weight: 600; line-height: normal; }
+  .t-12-medium   { font-size: 12px; font-weight: 500; line-height: 18px; }
+  .t-12-regular  { font-size: 12px; font-weight: 400; line-height: 18px; }
+  .t-10-regular  { font-size: 10px; font-weight: 400; line-height: normal; }
+  .text-gray  { color: var(--color-gray); }
+  .text-brand { color: var(--color-brand); }
+  .text-red   { color: var(--color-red); }
+}
 
 /* ========================================================================
-   3. Layout
+3. Layout
    ======================================================================== */
 .ui-main-margin {
   display: flex;
@@ -288,7 +298,7 @@ img {
 }
 
 /* ========================================================================
-   4. Buttons
+4. Buttons
    ======================================================================== */
 .ui-btn {
   display: inline-flex;
@@ -379,7 +389,7 @@ img {
 }
 
 /* ========================================================================
-   5. Form fields
+5. Form fields
    ======================================================================== */
 .ui-field {
   display: flex;
@@ -571,7 +581,7 @@ img {
 }
 
 /* ========================================================================
-   6. Badge & tabs
+6. Badge & tabs
    ======================================================================== */
 .ui-badge {
   display: inline-flex;
@@ -624,7 +634,7 @@ img {
 }
 
 /* ========================================================================
-   7. Table
+7. Table
    ======================================================================== */
 .ui-table-card {
   width: 100%;
@@ -735,7 +745,7 @@ img {
 }
 
 /* ========================================================================
-   8. Modal (popup)
+8. Modal (popup)
    ======================================================================== */
 .ui-modal {
   position: fixed;
@@ -794,7 +804,7 @@ img {
 }
 
 /* ========================================================================
-   9. Book
+9. Book
    ======================================================================== */
 .ui-book {
   display: flex;
@@ -869,7 +879,7 @@ img {
 }
 
 /* ========================================================================
-   10. Dashboard: card, stat tile, charts
+10. Dashboard: card, stat tile, charts
    ======================================================================== */
 .ui-card {
   display: flex;
@@ -1147,7 +1157,7 @@ img {
 }
 
 /* ========================================================================
-   11. Date range picker
+11. Date range picker
    ======================================================================== */
 .ui-range {
   position: relative;
@@ -1224,7 +1234,7 @@ img {
 }
 
 /* ========================================================================
-   12. Utilities
+12. Utilities
    ======================================================================== */
 .sr-only {
   position: absolute;
@@ -1236,7 +1246,7 @@ img {
 }
 
 /* ========================================================================
-   13. Halaman
+13. Halaman
    ======================================================================== */
 
 /* ---------- Pilih peran & login ---------- */

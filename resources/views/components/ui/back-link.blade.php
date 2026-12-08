@@ -1,5 +1,5 @@
 {{--
-  <x-ui.back-link :href="route('buku.index')">Kembali ke Buku</x-ui.back-link>
+  <x-ui.back-link :href="route('admin.buku.index')">Kembali ke Buku</x-ui.back-link>
 --}}
 @props(['href'])
 

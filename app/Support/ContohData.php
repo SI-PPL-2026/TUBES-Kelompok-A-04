@@ -203,9 +203,9 @@ class ContohData
         return self::ingat('aturan', fn () => collect([
             [1, 'Batas waktu pinjaman harian', 'Buku harian dipinjam maksimal 7 hari dan wajib dikembalikan sebelum atau pada tanggal harus kembali.'],
             [2, 'Buku pelajaran semester', 'Buku pelajaran dipinjam selama satu semester dan dikembalikan paling lambat di akhir semester.'],
-            [3, 'Denda keterlambatan', 'Keterlambatan pengembalian dikenakan denda Rp1.000 per hari untuk setiap buku.'],
+            [3, 'Denda keterlambatan', 'Keterlambatan pengembalian dikenakan denda Rp1.000 per hari untuk setiap admin.buku.'],
             [4, 'Kerusakan dan kehilangan', 'Buku yang rusak atau hilang dikenakan denda sesuai jenis denda yang berlaku.'],
-            [5, 'Jaga kondisi buku', 'Dilarang mencoret, melipat, atau merobek halaman buku. Laporkan ke petugas jika buku sudah rusak saat dipinjam.'],
+            [5, 'Jaga kondisi buku', 'Dilarang mencoret, melipat, atau merobek halaman admin.buku. Laporkan ke petugas jika buku sudah rusak saat dipinjam.'],
         ])->map(fn (array $baris) => self::model(Aturan::class, 'id_aturan', $baris[0], [
             'judul_aturan' => $baris[1],
             'deskripsi_aturan' => $baris[2],

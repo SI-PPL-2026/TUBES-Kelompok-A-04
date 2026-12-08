@@ -1,5 +1,5 @@
-<x-app-layout role="superadmin" title="Buku - Perpustakaan SMP IT">
-    <div class="max-w-7xl mx-auto">
+<x-app-layout :nav="config('menu.superadmin')" title="Buku - Perpustakaan SMP IT">
+    <div class="w-full max-w-7xl mx-auto">
         @if (session('success'))
             <div class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                 {{ session('success') }}
@@ -37,53 +37,55 @@
                 </div>
             </div>
 
-            <div id="buku-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                @forelse ($buku as $item)
-                    @php
-                        $totalUnit = $item->items_count > 0 ? $item->items_count : (int) $item->stok_buku;
-                        $tersediaUnit = $item->items_count > 0 ? $item->available_items_count : (int) $item->stok_buku;
-                    @endphp
-                    <article class="buku-card rounded-3xl bg-white border border-slate-100 p-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-slate-200 transition flex flex-col justify-between"
-                             data-kategori="{{ $item->id_kategori ?? '' }}"
-                             data-search="{{ mb_strtolower(($item->judul_buku ?? '') . ' ' . ($item->penulis_buku ?? ''), 'UTF-8') }}">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 text-xs text-slate-400 mb-3">
-                                <span class="{{ $tersediaUnit > 0 ? 'text-emerald-700 font-medium' : 'text-rose-600 font-medium' }}">
-                                    Tersedia {{ $tersediaUnit }} dari {{ $totalUnit }}
-                                </span>
-                                <span>{{ $item->tahun_terbit_buku ?? '-' }}</span>
+            @if ($buku->isEmpty())
+                <div class="w-full rounded-3xl bg-white border border-slate-100 p-10 text-center">
+                    <p class="text-slate-500 text-sm mb-4">Belum ada data buku yang tercatat.</p>
+                    <x-ui.button variant="primary" :href="route('admin.buku.create')">
+                        Tambah Buku Pertama
+                    </x-ui.button>
+                </div>
+            @else
+                <div id="buku-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    @foreach ($buku as $item)
+                        @php
+                            $totalUnit = $item->items_count > 0 ? $item->items_count : (int) $item->stok_buku;
+                            $tersediaUnit = $item->items_count > 0 ? $item->available_items_count : (int) $item->stok_buku;
+                        @endphp
+                        <article class="buku-card rounded-3xl bg-white border border-slate-100 p-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-slate-200 transition flex flex-col justify-between"
+                                 data-kategori="{{ $item->id_kategori ?? '' }}"
+                                 data-search="{{ mb_strtolower(($item->judul_buku ?? '') . ' ' . ($item->penulis_buku ?? ''), 'UTF-8') }}">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 text-xs text-slate-400 mb-3">
+                                    <span class="{{ $tersediaUnit > 0 ? 'text-emerald-700 font-medium' : 'text-rose-600 font-medium' }}">
+                                        Tersedia {{ $tersediaUnit }} dari {{ $totalUnit }}
+                                    </span>
+                                    <span>{{ $item->tahun_terbit_buku ?? '-' }}</span>
+                                </div>
+
+                                <div class="rounded-2xl bg-[#b4b7e8] mx-8 px-5 py-6 min-h-57.5 flex flex-col justify-between text-slate-900 ">
+                                    <h2 class="text-lg font-bold leading-snug wrap-break-word">
+                                        {{ $item->judul_buku }}
+                                    </h2>
+                                    <p class="text-xs text-slate-800/80 mt-6 truncate">
+                                        {{ $item->penulis_buku }}
+                                    </p>
+                                </div>
                             </div>
 
-                            <div class="rounded-2xl bg-[#b4b7e8] px-5 py-6 min-h-57.5 flex flex-col justify-between text-slate-900">
-                                <h2 class="text-xl font-bold leading-snug wrap-break-word">
-                                    {{ $item->judul_buku }}
-                                </h2>
-                                <p class="text-xs text-slate-800/80 mt-6 truncate">
-                                    {{ $item->penulis_buku }}
-                                </p>
+                            <div class="pt-4 mt-4 border-t border-slate-100 text-center">
+                                <a href="{{ route('admin.buku.show', $item) }}"
+                                   class="inline-block text-xs font-medium text-slate-700 hover:text-[#242468] transition">
+                                    Lihat detail
+                                </a>
                             </div>
-                        </div>
+                        </article>
+                    @endforeach
+                </div>
 
-                        <div class="pt-4 mt-4 border-t border-slate-100 text-center">
-                            <a href="{{ route('admin.buku.show', $item) }}"
-                               class="inline-block text-xs font-medium text-slate-700 hover:text-[#242468] transition">
-                                Lihat detail
-                            </a>
-                        </div>
-                    </article>
-                @empty
-                    <div class="col-span-full rounded-3xl bg-white border border-slate-100 p-10 text-center">
-                        <p class="text-slate-500 text-sm mb-4">Belum ada data buku yang tercatat.</p>
-                        <x-ui.button variant="primary" :href="route('admin.buku.create')">
-                            Tambah Buku Pertama
-                        </x-ui.button>
-                    </div>
-                @endforelse
-            </div>
-
-            <p id="empty-filter-msg" class="hidden mt-6 text-center text-sm text-slate-400">
-                Tidak ada buku yang cocok dengan filter atau kata kunci pencarian.
-            </p>
+                <p id="empty-filter-msg" class="hidden mt-6 text-center text-sm text-slate-400">
+                    Tidak ada buku yang cocok dengan filter atau kata kunci pencarian.
+                </p>
+            @endif
         </div>
     </div>
 
@@ -119,8 +121,8 @@
                     }
                 });
 
-                if (emptyMsg && cards.length > 0) {
-                    emptyMsg.classList.toggle('hidden', visibleCount > 0);
+                if (emptyMsg) {
+                    emptyMsg.classList.toggle('hidden', !(cards.length > 0 && visibleCount === 0));
                 }
             }
 
