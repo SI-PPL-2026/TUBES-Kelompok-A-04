@@ -1,5 +1,5 @@
 <x-layout role="superadmin" title="Tambah Detail Buku - Perpustakaan SMP IT">
-    <a href="{{ route('buku.index') }}" class="inline-flex items-center gap-1.5 t-12-regular text-gray mb-4">
+    <a href="{{ route('admin.buku.index') }}" class="inline-flex items-center gap-1.5 t-12-regular text-gray mb-4">
         <span aria-hidden="true">&larr;</span>
         <span>Kembali ke Buku</span>
     </a>
@@ -7,7 +7,7 @@
     <x-ui.page-header title="Tambahkan Informasi Detail Buku" />
 
     <div class="ui-section mt-5">
-        <form action="{{ route('buku.store') }}" method="POST"
+        <form action="{{ route('admin.buku.store') }}" method="POST"
               class="rounded-3xl bg-white p-6 sm:p-8 space-y-5">
             @csrf
 
@@ -62,7 +62,7 @@
             </x-ui.field-row>
 
             <div class="pt-3 flex items-center justify-end gap-3">
-                <x-ui.button variant="secondary" :href="route('buku.index')">
+                <x-ui.button variant="secondary" :href="route('admin.buku.index')">
                     Batal
                 </x-ui.button>
                 <x-ui.button variant="primary" type="submit">

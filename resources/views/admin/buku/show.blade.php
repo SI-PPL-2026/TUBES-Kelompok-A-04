@@ -24,13 +24,13 @@
         @endif
 
         <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
-            <a href="{{ route('buku.index') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition">
+            <a href="{{ route('admin.buku.index') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition">
                 <span>&larr;</span>
                 <span>Kembali ke Buku</span>
             </a>
 
             <div class="flex items-center gap-2.5">
-                <a href="{{ route('buku.edit', $buku) }}"
+                <a href="{{ route('admin.buku.edit', $buku) }}"
                    class="h-9 inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold leading-none text-slate-800 hover:bg-slate-50 transition">
                     Ubah Detail Buku
                 </a>
@@ -177,7 +177,7 @@
         name="modal-hapus-buku"
         title="Hapus detail buku ini?"
         description="Jika anda menghapus, maka item buku yang berkaitan dengan detail buku ini juga akan terhapus"
-        :action="route('buku.destroy', $buku)"
+        :action="route('admin.buku.destroy', $buku)"
     />
 
     <x-ui.confirm-delete
@@ -211,7 +211,7 @@
             <h3 class="text-center text-base font-bold text-slate-900">Tambah Item Buku {{ $buku->judul_buku }}</h3>
             <p class="text-center text-xs text-slate-400 mt-1 mb-5">Tambahkan setiap buku yang anda miliki</p>
 
-            <form action="{{ route('buku.items.store', $buku) }}" method="POST" class="space-y-4">
+            <form action="{{ route('admin.buku.items.store', $buku) }}" method="POST" class="space-y-4">
                 @csrf
                 <input type="hidden" name="status_buku" value="tersedia">
 
@@ -318,7 +318,7 @@
         function openEditItemModal(btn) {
             const id = btn.dataset.id;
             const form = document.getElementById('form-edit-item');
-            form.action = `{{ url('/item-buku') }}/${id}`;
+            form.action = `{{ url('/admin/item-buku') }}/${id}`;
 
             document.getElementById('edit-kode-buku').value = btn.dataset.kode || '';
             document.getElementById('edit-status-buku').value = btn.dataset.status || 'tersedia';
@@ -333,7 +333,7 @@
             const modalEl = document.getElementById('modal-hapus-item');
             const form = modalEl ? modalEl.querySelector('form') : null;
             if (form) {
-                form.action = `{{ url('/item-buku') }}/${id}`;
+                form.action = `{{ url('/admin/item-buku') }}/${id}`;
             }
 
             const titleEl = modalEl ? modalEl.querySelector('h1, h2, h3, [data-modal-title]') : null;

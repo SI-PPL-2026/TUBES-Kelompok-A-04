@@ -17,7 +17,7 @@
         @endif
 
         <div class="mb-5">
-            <a href="{{ route('buku.index') }}"
+            <a href="{{ route('admin.buku.index') }}"
                class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition mb-3">
                 <span>&larr;</span>
                 <span>Kembali ke Buku</span>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="rounded-[28px] bg-slate-100/80 p-4 sm:p-6">
-            <form action="{{ route('buku.update', $buku) }}" method="POST"
+            <form action="{{ route('admin.buku.update', $buku) }}" method="POST"
                   class="rounded-3xl bg-white border border-slate-100 p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-5">
                 @csrf
                 @method('PUT')
@@ -117,7 +117,7 @@
                 </div>
 
                 <div class="pt-3 flex items-center justify-end gap-3">
-                    <x-ui.button variant="secondary" :href="route('buku.show', $buku)">
+                    <x-ui.button variant="secondary" :href="route('admin.buku.show', $buku)">
                         Batal
                     </x-ui.button>
                     <x-ui.button variant="primary" type="submit">
