@@ -46,7 +46,7 @@
             <div class="md:col-span-4">
                 <div style="min-height: 410px;"
                     class="rounded-3xl bg-[#b4b7e8] p-6 flex flex-col justify-between text-slate-900 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-                    <h1 class="text-2xl font-bold leading-snug break-words">
+                    <h1 class="text-2xl font-bold leading-snug wrap-break-word">
                         {{ $buku->judul_buku }}
                     </h1>
                     <p class="text-xs text-slate-800/80 mt-8">
