@@ -1,14 +1,14 @@
-<x-layout role="petugas" title="Denda - Perpustakaan SMP IT">
+<x-app-layout :nav="config('menu.petugas')" title="Denda - Perpustakaan SMP IT">
     <div class="w-full max-w-7xl mx-auto">
         @if (session('success'))
-            <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            <div class="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                 {{ session('success') }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-                <ul class="list-disc list-inside space-y-0.5">
+            <div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                <ul class="list-disc list-inside space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -16,141 +16,141 @@
             </div>
         @endif
 
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Denda</h1>
-            <x-ui.button type="button"
-                         id="open-create-modal"
-                         variant="primary">
-                Tambah Denda
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">Denda</h1>
+            <x-ui.button type="button" id="open-create-modal" variant="primary">
+                + Tambah Denda
             </x-ui.button>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div class="inline-flex items-center gap-1 rounded-full bg-slate-100 p-1 text-sm shrink-0">
-                <a href="{{ route('petugas.denda.index', array_filter(['q' => $searchQuery])) }}"
-                   class="rounded-full px-4 py-1.5 font-medium whitespace-nowrap transition {{ $activeStatus === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800' }}">
-                    Semua <span class="ml-1 text-xs text-slate-400">{{ $countAll }}</span>
-                </a>
-                <a href="{{ route('petugas.denda.index', array_filter(['status' => 'Belum Lunas', 'q' => $searchQuery])) }}"
-                   class="rounded-full px-4 py-1.5 font-medium whitespace-nowrap transition {{ $activeStatus === 'Belum Lunas' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800' }}">
-                    Belum Lunas <span class="ml-1 text-xs text-slate-400">{{ $countBelumLunas }}</span>
-                </a>
-                <a href="{{ route('petugas.denda.index', array_filter(['status' => 'Lunas', 'q' => $searchQuery])) }}"
-                   class="rounded-full px-4 py-1.5 font-medium whitespace-nowrap transition {{ $activeStatus === 'Lunas' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800' }}">
-                    Lunas <span class="ml-1 text-xs text-slate-400">{{ $countLunas }}</span>
-                </a>
-            </div>
-
-            <div class="flex items-center gap-4 shrink-0 ml-auto">
-                <div class="text-xs text-slate-500 whitespace-nowrap">
-                    Belum lunas:
-                    <span class="font-semibold text-slate-900">Rp{{ number_format($totalBelumLunas, 0, ',', '.') }}</span>
+        <div class="ui-section">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div class="inline-flex items-center gap-1 rounded-full bg-slate-100 p-1 text-sm shrink-0">
+                    <a href="{{ route('petugas.denda.index', array_filter(['q' => $searchQuery])) }}"
+                       class="rounded-full px-4 py-1.5 font-medium whitespace-nowrap transition {{ $activeStatus === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800' }}">
+                        Semua <span class="ml-1 text-xs text-slate-400">{{ $countAll }}</span>
+                    </a>
+                    <a href="{{ route('petugas.denda.index', array_filter(['status' => 'Belum Lunas', 'q' => $searchQuery])) }}"
+                       class="rounded-full px-4 py-1.5 font-medium whitespace-nowrap transition {{ $activeStatus === 'Belum Lunas' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800' }}">
+                        Belum Lunas <span class="ml-1 text-xs text-slate-400">{{ $countBelumLunas }}</span>
+                    </a>
+                    <a href="{{ route('petugas.denda.index', array_filter(['status' => 'Lunas', 'q' => $searchQuery])) }}"
+                       class="rounded-full px-4 py-1.5 font-medium whitespace-nowrap transition {{ $activeStatus === 'Lunas' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800' }}">
+                        Lunas <span class="ml-1 text-xs text-slate-400">{{ $countLunas }}</span>
+                    </a>
                 </div>
 
-                <div class="w-64 sm:w-72">
-                    <x-ui.search
-                        placeholder="Cari data denda..."
-                        name="q"
-                        :action="route('petugas.denda.index')"
-                        class="w-full"
-                    />
+                <div class="flex items-center gap-4 shrink-0 ml-auto">
+                    <div class="text-xs text-slate-500 whitespace-nowrap">
+                        Belum lunas:
+                        <span class="font-semibold text-slate-900">Rp{{ number_format($totalBelumLunas, 0, ',', '.') }}</span>
+                    </div>
+
+                    <div class="w-64 sm:w-72">
+                        <x-ui.search
+                            placeholder="Cari data denda..."
+                            name="q"
+                            :action="route('petugas.denda.index')"
+                            class="w-full"
+                        />
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="rounded-2xl border border-slate-100 bg-white overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-xs">
-                    <thead class="border-b border-slate-100 bg-slate-50/60 text-left text-slate-400">
-                        <tr>
-                            <th class="px-4 py-3 font-medium">Nama Siswa</th>
-                            <th class="px-4 py-3 font-medium">Peminjaman</th>
-                            <th class="px-4 py-3 font-medium">Jenis Denda</th>
-                            <th class="px-4 py-3 font-medium">Jumlah</th>
-                            <th class="px-4 py-3 font-medium">Total Denda</th>
-                            <th class="px-4 py-3 font-medium">Status</th>
-                            <th class="px-4 py-3 font-medium">Tgl Bayar</th>
-                            <th class="px-4 py-3 font-medium text-right">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        @forelse ($denda as $item)
-                            @php
-                                $namaSiswa = '-';
-                                $labelPeminjaman = $item->id_peminjaman ? 'Peminjaman #' . $item->id_peminjaman : '-';
-                                $namaJenis = $item->jenisDenda->nama_denda ?? '-';
-                                $isLunas = $item->status_denda === \App\Models\Denda::STATUS_LUNAS;
-                            @endphp
-                            <tr class="hover:bg-slate-50/70 transition">
-                                <td class="px-4 py-3.5 font-medium text-slate-900 whitespace-nowrap">{{ $namaSiswa }}</td>
-                                <td class="px-4 py-3.5 text-indigo-700 whitespace-nowrap">{{ $labelPeminjaman }}</td>
-                                <td class="px-4 py-3.5 text-slate-700 whitespace-nowrap">{{ $namaJenis }}</td>
-                                <td class="px-4 py-3.5 text-slate-700 whitespace-nowrap">{{ $item->jumlah_denda }}</td>
-                                <td class="px-4 py-3.5 font-medium text-slate-900 whitespace-nowrap">
-                                    Rp{{ number_format($item->total_denda, 0, ',', '.') }}
-                                </td>
-                                <td class="px-4 py-3.5 whitespace-nowrap">
-                                    @if ($isLunas)
-                                        <span class="inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
-                                            Lunas
-                                        </span>
-                                    @else
-                                        <span class="inline-flex rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700">
-                                            Belum Lunas
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-3.5 text-slate-500 whitespace-nowrap">
-                                    {{ $item->tanggal_bayar ? $item->tanggal_bayar->translatedFormat('d M Y') : '-' }}
-                                </td>
-                                <td class="px-4 py-3.5 text-right whitespace-nowrap">
-                                    <div class="inline-flex items-center gap-2">
-                                        <x-ui.icon-button
-                                            type="button"
-                                            icon="pencil-simple"
-                                            :label="'Ubah Denda ' . ($namaSiswa !== '-' ? $namaSiswa : $namaJenis)"
-                                            class="edit-btn text-slate-400 hover:text-slate-700 transition"
-                                            data-update-url="{{ route('petugas.denda.update', $item->id_denda) }}"
-                                            data-siswa="{{ $namaSiswa }}"
-                                            data-peminjaman="{{ $item->id_peminjaman ?? '' }}"
-                                            data-jenis="{{ $item->id_jenis_denda }}"
-                                            data-jumlah="{{ $item->jumlah_denda }}"
-                                            data-total="{{ $item->total_denda }}"
-                                            data-status="{{ $item->status_denda }}"
-                                            data-tanggal-bayar="{{ $item->tanggal_bayar ? $item->tanggal_bayar->format('Y-m-d') : '' }}" />
-
-                                        <x-ui.icon-button
-                                            type="button"
-                                            icon="trash"
-                                            :label="'Hapus Denda ' . ($namaSiswa !== '-' ? $namaSiswa : $namaJenis)"
-                                            class="delete-btn text-rose-500 hover:text-rose-700 transition"
-                                            data-delete-url="{{ route('petugas.denda.destroy', $item->id_denda) }}"
-                                            data-siswa="{{ $namaSiswa }}"
-                                            data-jenis="{{ $namaJenis }}" />
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
+            <div class="rounded-3xl border border-slate-100 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.03)] overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-xs">
+                        <thead class="border-b border-slate-100 bg-slate-50/70 text-left text-slate-500">
                             <tr>
-                                <td colspan="8" class="px-4 py-6 text-center text-slate-400">
-                                    Belum ada data denda yang tercatat.
-                                </td>
+                                <th class="px-4 py-3.5 font-medium">Nama Siswa</th>
+                                <th class="px-4 py-3.5 font-medium">Peminjaman</th>
+                                <th class="px-4 py-3.5 font-medium">Jenis Denda</th>
+                                <th class="px-4 py-3.5 font-medium">Jumlah</th>
+                                <th class="px-4 py-3.5 font-medium">Total Denda</th>
+                                <th class="px-4 py-3.5 font-medium">Status</th>
+                                <th class="px-4 py-3.5 font-medium">Tgl Bayar</th>
+                                <th class="px-4 py-3.5 font-medium text-right">Aksi</th>
                             </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @forelse ($denda as $item)
+                                @php
+                                    $namaSiswa = '-';
+                                    $labelPeminjaman = $item->id_peminjaman ? 'Peminjaman #' . $item->id_peminjaman : '-';
+                                    $namaJenis = $item->jenisDenda->nama_denda ?? '-';
+                                    $isLunas = $item->status_denda === \App\Models\Denda::STATUS_LUNAS;
+                                @endphp
+                                <tr class="hover:bg-slate-50/70 transition">
+                                    <td class="px-4 py-3.5 font-medium text-slate-900 whitespace-nowrap">{{ $namaSiswa }}</td>
+                                    <td class="px-4 py-3.5 text-indigo-700 whitespace-nowrap">{{ $labelPeminjaman }}</td>
+                                    <td class="px-4 py-3.5 text-slate-700 whitespace-nowrap">{{ $namaJenis }}</td>
+                                    <td class="px-4 py-3.5 text-slate-700 whitespace-nowrap">{{ $item->jumlah_denda }}</td>
+                                    <td class="px-4 py-3.5 font-medium text-slate-900 whitespace-nowrap">
+                                        Rp{{ number_format($item->total_denda, 0, ',', '.') }}
+                                    </td>
+                                    <td class="px-4 py-3.5 whitespace-nowrap">
+                                        @if ($isLunas)
+                                            <span class="inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                                                Lunas
+                                            </span>
+                                        @else
+                                            <span class="inline-flex rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700">
+                                                Belum Lunas
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="px-4 py-3.5 text-slate-500 whitespace-nowrap">
+                                        {{ $item->tanggal_bayar ? $item->tanggal_bayar->translatedFormat('d M Y') : '-' }}
+                                    </td>
+                                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                                        <div class="inline-flex items-center gap-2">
+                                            <x-ui.icon-button
+                                                type="button"
+                                                icon="pencil-simple"
+                                                :label="'Ubah Denda ' . ($namaSiswa !== '-' ? $namaSiswa : $namaJenis)"
+                                                class="edit-btn text-slate-400 hover:text-slate-700 transition"
+                                                data-update-url="{{ route('petugas.denda.update', $item->id_denda) }}"
+                                                data-siswa="{{ $namaSiswa }}"
+                                                data-peminjaman="{{ $item->id_peminjaman ?? '' }}"
+                                                data-jenis="{{ $item->id_jenis_denda }}"
+                                                data-jumlah="{{ $item->jumlah_denda }}"
+                                                data-total="{{ $item->total_denda }}"
+                                                data-status="{{ $item->status_denda }}"
+                                                data-tanggal-bayar="{{ $item->tanggal_bayar ? $item->tanggal_bayar->format('Y-m-d') : '' }}" />
 
-            <div class="px-4 py-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-400">
-                <div>
-                    @if ($denda->total() > 0)
-                        Menampilkan {{ $denda->firstItem() }}–{{ $denda->lastItem() }} dari {{ $denda->total() }}
-                    @else
-                        Menampilkan 0 data
-                    @endif
+                                            <x-ui.icon-button
+                                                type="button"
+                                                icon="trash"
+                                                :label="'Hapus Denda ' . ($namaSiswa !== '-' ? $namaSiswa : $namaJenis)"
+                                                class="delete-btn text-rose-500 hover:text-rose-700 transition"
+                                                data-delete-url="{{ route('petugas.denda.destroy', $item->id_denda) }}"
+                                                data-siswa="{{ $namaSiswa }}"
+                                                data-jenis="{{ $namaJenis }}" />
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="8" class="px-4 py-8 text-center text-slate-400">
+                                        Belum ada data denda yang tercatat.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
-                <div>
-                    {{ $denda->links() }}
+
+                <div class="px-4 py-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-400">
+                    <div>
+                        @if ($denda->total() > 0)
+                            Menampilkan {{ $denda->firstItem() }}–{{ $denda->lastItem() }} dari {{ $denda->total() }}
+                        @else
+                            Menampilkan 0 data
+                        @endif
+                    </div>
+                    <div>
+                        {{ $denda->links() }}
+                    </div>
                 </div>
             </div>
         </div>
@@ -159,8 +159,10 @@
     <div id="create-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
         <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl">
             <div class="text-center mb-5">
-                <div class="mx-auto mb-3 h-10 w-10 rounded-full bg-indigo-50 text-[#242468] flex items-center justify-center font-bold">
-                    Rp
+                <div class="mx-auto mb-3 h-10 w-10 rounded-full bg-indigo-50 text-[#242468] flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
                 </div>
                 <h2 class="text-lg font-bold text-slate-900">Tambah Denda</h2>
                 <p class="text-xs text-slate-400 mt-1">Catat denda yang dikenakan pada peminjaman siswa</p>
@@ -168,14 +170,31 @@
 
             <form action="{{ route('petugas.denda.store') }}" method="POST" class="space-y-4">
                 @csrf
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Peminjaman</label>
-                    <input type="number" name="id_peminjaman" placeholder="ID Peminjaman (opsional sebelum tabel siap)"
-                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#242468] focus:outline-none">
-                </div>
+
+                @if (!empty($peminjamanList))
+                    <div>
+                        <label for="create-peminjaman" class="block text-xs font-medium text-slate-700 mb-1">Peminjaman</label>
+                        <select id="create-peminjaman" name="id_peminjaman" required
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-[#242468] focus:outline-none">
+                            <option value="">Cari siswa, buku, atau kode buku</option>
+                            @foreach ($peminjamanList as $p)
+                                <option value="{{ $p->id_peminjaman }}">
+                                    {{ $p->siswa->nama_siswa ?? 'Siswa' }} — {{ $p->buku->judul_buku ?? ('Peminjaman #' . $p->id_peminjaman) }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                @else
+                    <div>
+                        <label for="create-peminjaman" class="block text-xs font-medium text-slate-700 mb-1">Peminjaman</label>
+                        <input id="create-peminjaman" type="number" name="id_peminjaman"
+                               placeholder="Cari siswa, buku, atau kode buku (ID Peminjaman)"
+                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#242468] focus:outline-none">
+                    </div>
+                @endif
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Denda</label>
+                    <label for="create-jenis" class="block text-xs font-medium text-slate-700 mb-1">Jenis Denda</label>
                     <select id="create-jenis" name="id_jenis_denda" required
                             class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-[#242468] focus:outline-none">
                         <option value="" data-nominal="0">Cari jenis denda</option>
@@ -188,22 +207,23 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah</label>
+                    <label for="create-jumlah" class="block text-xs font-medium text-slate-700 mb-1">Jumlah</label>
                     <input id="create-jumlah" type="number" name="jumlah_denda" min="1" required
                            placeholder="Masukan jumlah denda"
                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#242468] focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Total Denda</label>
+                    <label for="create-total-display" class="block text-xs font-medium text-slate-700 mb-1">Total Denda</label>
                     <input id="create-total-display" type="text" readonly value="Rp0"
                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Status</label>
-                    <select name="status_denda" required
+                    <label for="create-status" class="block text-xs font-medium text-slate-700 mb-1">Status</label>
+                    <select id="create-status" name="status_denda" required
                             class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-[#242468] focus:outline-none">
+                        <option value="" selected disabled>Pilih status denda</option>
                         <option value="Belum Lunas">Belum Lunas</option>
                         <option value="Lunas">Lunas</option>
                     </select>
@@ -221,30 +241,33 @@
         </div>
     </div>
 
-    <div id="edit-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
-        <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl">
-            <div class="text-center mb-5">
-                <div class="mx-auto mb-3 h-10 w-10 rounded-full bg-indigo-50 text-[#242468] flex items-center justify-center font-bold">
-                    Rp
+    <div id="edit-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 overflow-y-auto">
+        <div class="w-full max-w-md rounded-3xl bg-white p-5 sm:p-6 shadow-xl my-auto">
+            <div class="text-center mb-4">
+                <div class="mx-auto mb-2.5 h-10 w-10 rounded-full bg-indigo-50 text-[#242468] flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
                 </div>
                 <h2 id="edit-modal-title" class="text-lg font-bold text-slate-900">Ubah Denda</h2>
                 <p class="text-xs text-slate-400 mt-1">Perbarui jika ada perubahan terkait dengan denda</p>
             </div>
 
-            <form id="edit-form" method="POST" class="space-y-4">
+            <form id="edit-form" method="POST" class="space-y-3.5">
                 @csrf
                 @method('PUT')
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Peminjaman</label>
+                    <label for="edit-peminjaman" class="block text-xs font-medium text-slate-700 mb-1">Peminjaman</label>
                     <input id="edit-peminjaman" type="number" name="id_peminjaman"
-                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#242468] focus:outline-none">
+                           placeholder="ID Peminjaman"
+                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#242468] focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Denda</label>
+                    <label for="edit-jenis" class="block text-xs font-medium text-slate-700 mb-1">Jenis Denda</label>
                     <select id="edit-jenis" name="id_jenis_denda" required
-                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-[#242468] focus:outline-none">
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm bg-white focus:border-[#242468] focus:outline-none">
                         @foreach ($jenisDendaList as $jd)
                             <option value="{{ $jd->id_jenis_denda }}" data-nominal="{{ $jd->nominal_denda }}">
                                 {{ $jd->nama_denda }} (Rp{{ number_format($jd->nominal_denda, 0, ',', '.') }})
@@ -254,30 +277,31 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Jumlah</label>
+                    <label for="edit-jumlah" class="block text-xs font-medium text-slate-700 mb-1">Jumlah</label>
                     <input id="edit-jumlah" type="number" name="jumlah_denda" min="1" required
-                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#242468] focus:outline-none">
+                           placeholder="Masukan jumlah denda"
+                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#242468] focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Total Denda</label>
+                    <label for="edit-total-display" class="block text-xs font-medium text-slate-700 mb-1">Total Denda</label>
                     <input id="edit-total-display" type="text" readonly value="Rp0"
-                           class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700">
+                           class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Status</label>
+                    <label for="edit-status" class="block text-xs font-medium text-slate-700 mb-1">Status</label>
                     <select id="edit-status" name="status_denda" required
-                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-[#242468] focus:outline-none">
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm bg-white focus:border-[#242468] focus:outline-none">
                         <option value="Belum Lunas">Belum Lunas</option>
                         <option value="Lunas">Lunas</option>
                     </select>
                 </div>
 
                 <div id="edit-tanggal-bayar-wrap">
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Tanggal Bayar</label>
+                    <label for="edit-tanggal-bayar" class="block text-xs font-medium text-slate-700 mb-1">Tanggal Bayar</label>
                     <input id="edit-tanggal-bayar" type="date" name="tanggal_bayar"
-                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#242468] focus:outline-none">
+                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#242468] focus:outline-none">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 pt-2">
@@ -381,6 +405,16 @@
             editJenis?.addEventListener('change', updateEditTotal);
             editJumlah?.addEventListener('input', updateEditTotal);
 
+            editStatus?.addEventListener('change', () => {
+                if (editStatus.value === 'Lunas' && editTanggalBayar && !editTanggalBayar.value) {
+                    const today = new Date();
+                    const yyyy = today.getFullYear();
+                    const mm = String(today.getMonth() + 1).padStart(2, '0');
+                    const dd = String(today.getDate()).padStart(2, '0');
+                    editTanggalBayar.value = `${yyyy}-${mm}-${dd}`;
+                }
+            });
+
             document.querySelectorAll('.edit-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     editForm.action = btn.dataset.updateUrl;
@@ -423,4 +457,4 @@
             });
         });
     </script>
-</x-layout>
+</x-app-layout>
