@@ -1,4 +1,4 @@
-@props(['role' => null])
+{{-- @props(['role' => null])
 
 @php
     $user = auth()->user();
@@ -52,4 +52,4 @@
 
         </div>
     </div>
-</header>
+</header> --}}

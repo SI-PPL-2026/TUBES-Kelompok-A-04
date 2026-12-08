@@ -3,7 +3,7 @@
 
   <x-ui.page-header title="Buku">
       <x-ui.button>Impor</x-ui.button>
-      <x-ui.button variant="primary" :href="route('buku.create')">Tambah Buku</x-ui.button>
+      <x-ui.button variant="primary" :href="route('admin.buku.create')">Tambah Buku</x-ui.button>
   </x-ui.page-header>
 --}}
 @props(['title'])
