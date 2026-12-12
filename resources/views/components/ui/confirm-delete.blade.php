@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 {{--
   Popup konfirmasi hapus (ikon trash merah, tombol "Ya, Hapus").
   Jika data masih dipakai relasi (FK), isi :blocker dengan alasannya:
@@ -14,7 +12,6 @@
 
   Contoh pemicu: <x-ui.row-actions ... delete-modal="hapus-kategori-{{ $kategori->id_kategori }}" />
 --}}
->>>>>>> e8d4c3110e370ec0453dbdae0cffac3c2cb16848
 @props([
     'name',
     'title',

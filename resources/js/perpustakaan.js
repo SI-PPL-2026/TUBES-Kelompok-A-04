@@ -34,7 +34,7 @@ document.addEventListener('alpine:init', () => {
     },
 
     openList() {
-      if (this.open || this.$el.querySelector('[role=combobox]').disabled) return
+      if (this.open || this.$el.querySelector('[role=combobox]')?.disabled) return
       this.open = true
       this.query = ''
       const i = this.options.findIndex((o) => o.value == this.value)

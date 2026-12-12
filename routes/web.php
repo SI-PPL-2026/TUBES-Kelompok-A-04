@@ -1,14 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\AturanController;
+use App\Http\Controllers\Admin\JenisDendaController;
+use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\PenggunaController;
+use App\Http\Controllers\Admin\SiswaController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\ItemBukuController;
+use App\Http\Controllers\Petugas\PeminjamanController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\PenggunaController;
-use App\Http\Controllers\Admin\KategoriController;
-use App\Http\Controllers\Admin\JenisDendaController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\Admin\AturanController;
-use App\Http\Controllers\Admin\SiswaController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthController::class, 'pilihPeran'])->name('pilih-peran');
@@ -16,44 +17,41 @@ Route::middleware('guest')->group(function () {
     Route::post('login/{peran}', [AuthController::class, 'store'])->name('login.store');
 });
 
-Route::post('logout', [AuthController::class, 'destroy'])
-    ->middleware('auth')
-    ->name('logout');
-Route::resource('buku', BukuController::class)->parameters([
-    'buku' => 'buku:id_buku',
-]);
+Route::middleware('auth')->group(function () {
+    Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
 
-Route::post('buku/{buku:id_buku}/items', [ItemBukuController::class, 'store'])
-    ->name('buku.items.store');
-Route::put('item-buku/{itemBuku:id_item_buku}', [ItemBukuController::class, 'update'])
-    ->name('item-buku.update');
-Route::delete('item-buku/{itemBuku:id_item_buku}', [ItemBukuController::class, 'destroy'])
-    ->name('item-buku.destroy');
-Route::get('/', function () {
-    return view('welcome');
-});
+    // Buku & Item Buku
+    Route::resource('buku', BukuController::class)->parameters([
+        'buku' => 'buku:id_buku',
+    ]);
+    Route::post('buku/{buku:id_buku}/items', [ItemBukuController::class, 'store'])
+        ->name('buku.items.store');
+    Route::put('item-buku/{itemBuku:id_item_buku}', [ItemBukuController::class, 'update'])
+        ->name('item-buku.update');
+    Route::delete('item-buku/{itemBuku:id_item_buku}', [ItemBukuController::class, 'destroy'])
+        ->name('item-buku.destroy');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-});
+    // Area Admin (Superadmin)
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::redirect('/', '/admin/dashboard');
+        Route::get('/dashboard', function () {
+            return view('dashboard');
+        })->name('dashboard');
 
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('pengguna', PenggunaController::class)->except(['create', 'edit', 'show']);
-});
+        Route::resource('pengguna', PenggunaController::class)->except(['create', 'edit', 'show']);
+        Route::resource('kategori', KategoriController::class)->except(['create', 'edit', 'show']);
+        Route::resource('jenis-denda', JenisDendaController::class)->except(['create', 'edit', 'show']);
+        Route::resource('aturan', AturanController::class)->except(['create', 'edit', 'show']);
 
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+        Route::post('siswa/impor', [SiswaController::class, 'impor'])->name('siswa.impor');
+        Route::resource('siswa', SiswaController::class)->except(['create', 'edit', 'show']);
+    });
 
-    Route::resource('kategori', KategoriController::class)->except(['create', 'edit', 'show']);
-    Route::resource('jenis-denda', JenisDendaController::class)->except(['create', 'edit', 'show']);
-    Route::resource('aturan', AturanController::class)->except(['create', 'edit', 'show']);
+    Route::prefix('petugas')->name('petugas.')->group(function () {
+        Route::redirect('/', '/petugas/peminjaman');
 
-    Route::post('siswa/impor', [SiswaController::class, 'impor'])->name('siswa.impor');
-    Route::resource('siswa', SiswaController::class)->except(['create', 'edit', 'show']);
-});
-
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('aturan', AturanController::class)->except(['create', 'edit', 'show']);
+        Route::resource('peminjaman', PeminjamanController::class)->parameters(['peminjaman' => 'peminjaman']);
+        Route::patch('peminjaman/{peminjaman}/kembalikan', [PeminjamanController::class, 'kembalikan'])
+            ->name('peminjaman.kembalikan');
+    });
 });
