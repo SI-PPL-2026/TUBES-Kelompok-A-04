@@ -21,14 +21,14 @@ class BukuController extends Controller
 
         $kategoriList =$this->getKategoriOptions();
 
-        return view('buku.index', compact('buku', 'kategoriList'));
+        return view('admin.buku.index', compact('buku', 'kategoriList'));
     }
 
     public function create()
     {
         $kategoriList =$this->getKategoriOptions();
 
-        return view('buku.create', compact('kategoriList'));
+        return view('admin.buku.create', compact('kategoriList'));
     }
 
     public function store(Request $request)
@@ -50,7 +50,7 @@ class BukuController extends Controller
             Buku::create($validated);
         });
 
-        return redirect()->route('buku.index')
+        return redirect()->route('admin.buku.index')
             ->with('success', 'Data buku berhasil ditambahkan.');
     }
 
@@ -63,14 +63,14 @@ class BukuController extends Controller
 
         $kategoriList =$this->getKategoriOptions();
 
-        return view('buku.show', compact('buku', 'kategoriList'));
+        return view('admin.buku.show', compact('buku', 'kategoriList'));
     }
 
     public function edit(Buku $buku)
     {
         $kategoriList =$this->getKategoriOptions();
 
-        return view('buku.edit', compact('buku', 'kategoriList'));
+        return view('admin.buku.edit', compact('buku', 'kategoriList'));
     }
 
     public function update(Request $request, Buku$buku)
@@ -89,7 +89,7 @@ class BukuController extends Controller
 
         $buku->update($validated);
 
-        return redirect()->route('buku.index')
+        return redirect()->route('admin.buku.index')
             ->with('success', 'Detail buku berhasil diperbarui.');
     }
 
@@ -97,7 +97,7 @@ class BukuController extends Controller
     {
         $buku->delete();
 
-        return redirect()->route('buku.index')
+        return redirect()->route('admin.buku.index')
             ->with('success', 'Data buku beserta item bukunya berhasil dihapus.');
     }
 

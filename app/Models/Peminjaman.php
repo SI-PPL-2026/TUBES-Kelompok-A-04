@@ -16,6 +16,7 @@ class Peminjaman extends Model
 
     /** Hanya untuk tampilan: diturunkan dari tanggal, tidak ikut disimpan. */
     public const STATUS_TERLAMBAT = 'Terlambat';
+<<<<<<< HEAD
 
     protected $table = 'peminjaman';
     protected $primaryKey = 'id_peminjaman';
@@ -79,3 +80,6 @@ class Peminjaman extends Model
         });
     }
 }
+=======
+}
+>>>>>>> 91d5fd567846ffc7e1c5b140a73bff09579cbb49

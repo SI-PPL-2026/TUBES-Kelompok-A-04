@@ -1,7 +1,7 @@
 {{--
   Tombol standar.
   <x-ui.button variant="primary">Tambah Buku</x-ui.button>
-  <x-ui.button href="{{ route('buku.create') }}" variant="primary">Tambah Buku</x-ui.button>
+  <x-ui.button href="{{ route('admin.buku.create') }}" variant="primary">Tambah Buku</x-ui.button>
   <x-ui.button variant="danger" type="submit">Ya, Hapus</x-ui.button>
 
   variant: primary | secondary | danger   (default: secondary)

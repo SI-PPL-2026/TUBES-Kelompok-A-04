@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {{--
   Header aplikasi: logo + nama, menu sesuai role, nama pengguna, tombol keluar (dengan konfirmasi).
 
@@ -9,6 +10,8 @@
 
   Menu aktif ditentukan dari request()->routeIs(route . '*').
 --}}
+=======
+>>>>>>> 91d5fd567846ffc7e1c5b140a73bff09579cbb49
 @props(['nav' => []])
 
 @php $user = auth()->user(); @endphp
@@ -25,8 +28,8 @@
                 @foreach ($nav as $item)
                     @php $active = request()->routeIs(\Illuminate\Support\Str::beforeLast($item['route'], '.') . '*'); @endphp
                     <a href="{{ route($item['route']) }}"
-                       class="ui-header__link {{ $active ? 'ui-header__link--active' : '' }}"
-                       @if ($active) aria-current="page" @endif>{{ $item['label'] }}</a>
+                        class="ui-header__link {{ $active ? 'ui-header__link--active' : '' }}"
+                        @if ($active) aria-current="page" @endif>{{ $item['label'] }}</a>
                 @endforeach
             </nav>
 
@@ -35,16 +38,16 @@
                     <span class="t-12-medium">{{ $user?->nama_pengguna }}</span>
                     <span class="t-12-regular text-gray">{{ $user?->role_pengguna }}</span>
                 </div>
-                <x-ui.icon-button icon="sign-out" label="Keluar" frame
-                    x-data x-on:click="$dispatch('open-modal', 'logout')" />
+                <x-ui.icon-button icon="sign-out" label="Keluar" frame x-data
+                    x-on:click="$dispatch('open-modal', 'logout')" />
             </div>
         </div>
     </div>
 </header>
 
 <x-ui.modal name="logout" icon="sign-out-red" tone="red" title="Keluar dari sistem?"
-            description="Anda akan keluar sebagai {{ $user?->nama_pengguna }} dan perlu masuk kembali untuk melanjutkan"
-            :action="route('logout')">
+    description="Anda akan keluar sebagai {{ $user?->nama_pengguna }} dan perlu masuk kembali untuk melanjutkan"
+    :action="route('logout')">
     <x-slot:footer>
         <x-ui.button block x-on:click="$dispatch('close-modal', 'logout')">Batal</x-ui.button>
         <x-ui.button block variant="danger" type="submit">Ya, Keluar</x-ui.button>

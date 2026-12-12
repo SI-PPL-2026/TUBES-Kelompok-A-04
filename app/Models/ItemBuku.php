@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ItemBuku extends Model
 {
     use HasFactory;
+    public const STATUS_TERSEDIA = 'Tersedia';
+    public const STATUS_DIPINJAM = 'Dipinjam';
 
     protected $table = 'item_buku';
 
