@@ -54,7 +54,7 @@ class AuthController extends Controller
         Auth::login($pengguna);
         $request->session()->regenerate();
 
-        return redirect()->route($info['beranda']);
+        return redirect()->route($info['dashboard']);
     }
 
     public function destroy(Request $request): RedirectResponse
