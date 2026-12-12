@@ -24,8 +24,10 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::redirect('/', '/admin/dashboard');
-        Route::get('dashboard', DashboardController::class)->name('dashboard');
-
+        Route::get('dashboard', DashboardController::class)
+            ->name('dashboard.index');
+        Route::get('beranda', DashboardController::class)
+            ->name('dashboard');
         Route::resource('buku', BukuController::class)->parameters([
             'buku' => 'buku:id_buku',
         ]);

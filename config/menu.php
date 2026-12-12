@@ -12,11 +12,8 @@ return [
     ],
 
     'penjaga' => [
-        ['label' => 'Peminjaman', 'route' => 'petugas.peminjaman.index', 'pattern' => 'petugas.peminjaman.*'],
-        ['label' => 'Denda', 'route' => 'petugas.denda.index', 'pattern' => 'petugas.denda.*'],
-        ['label' => 'Kategori', 'route' => 'admin.kategori.index', 'pattern' => 'admin.kategori.*'],
-        ['label' => 'Siswa', 'route' => 'admin.siswa.index', 'pattern' => 'admin.siswa.*'],
-        ['label' => 'Jenis Denda', 'route' => 'admin.jenis-denda.index', 'pattern' => 'admin.jenis-denda.*'],
-        ['label' => 'Aturan', 'route' => 'admin.aturan.index', 'pattern' => 'admin.aturan.*'],
+        ['label' => 'Peminjaman', 'route' => 'petugas.peminjaman.index'],
+        ['label' => 'Denda', 'route' => 'petugas.denda.index'],
     ],
+
 ];

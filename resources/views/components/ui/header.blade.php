@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {{--
   Header aplikasi: logo + nama, menu sesuai role, nama pengguna, tombol keluar (dengan konfirmasi).
 
@@ -10,8 +9,6 @@
 
   Menu aktif ditentukan dari request()->routeIs(route . '*').
 --}}
-=======
->>>>>>> 91d5fd567846ffc7e1c5b140a73bff09579cbb49
 @props(['nav' => []])
 
 @php $user = auth()->user(); @endphp

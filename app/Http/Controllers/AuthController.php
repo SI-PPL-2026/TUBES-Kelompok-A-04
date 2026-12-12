@@ -39,8 +39,8 @@ class AuthController extends Controller
             ->first();
 
         $passwordCocok = $pengguna && (
-            Hash::check($kredensial['password_pengguna'], $pengguna->password_pengguna)
-            || $kredensial['password_pengguna'] === $pengguna->password_pengguna
+            $kredensial['password_pengguna'] === $pengguna->password_pengguna
+            || (str_starts_with($pengguna->password_pengguna, '$2y$') && Hash::check($kredensial['password_pengguna'], $pengguna->password_pengguna))
         );
 
         if (! $passwordCocok) {
@@ -54,7 +54,7 @@ class AuthController extends Controller
         Auth::login($pengguna);
         $request->session()->regenerate();
 
-        return redirect()->route($info['dashboard']);
+        return redirect()->route($info['beranda']);
     }
 
     public function destroy(Request $request): RedirectResponse

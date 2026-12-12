@@ -8,7 +8,6 @@
 
   label wajib: dipakai sebagai aria-label karena tombol tidak punya teks.
 --}}
-<<<<<<< HEAD
 @props([
     'icon',
     'label',
@@ -16,9 +15,6 @@
     'frame' => false,
     'type' => 'button',
 ])
-=======
-@props(['icon', 'label', 'href' => null, 'frame' => false, 'type' => 'button'])
->>>>>>> 91d5fd567846ffc7e1c5b140a73bff09579cbb49
 
 @php
     $classes = $frame ? 'ui-btn ui-btn--secondary ui-btn--icon' : 'ui-icon-btn';

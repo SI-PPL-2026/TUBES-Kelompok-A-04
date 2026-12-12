@@ -16,7 +16,6 @@ class Peminjaman extends Model
 
     /** Hanya untuk tampilan: diturunkan dari tanggal, tidak ikut disimpan. */
     public const STATUS_TERLAMBAT = 'Terlambat';
-<<<<<<< HEAD
 
     protected $table = 'peminjaman';
     protected $primaryKey = 'id_peminjaman';
@@ -61,7 +60,6 @@ class Peminjaman extends Model
         return $this->hasOne(Denda::class, 'id_peminjaman');
     }
 
-    /** Hari lewat dari tanggal harus kembali — sampai tanggal kembali, atau sampai hari ini jika masih dipinjam. */
     protected function hariTerlambat(): Attribute
     {
         return Attribute::get(fn (): int => max(
@@ -70,7 +68,6 @@ class Peminjaman extends Model
         ));
     }
 
-    /** Status yang dilihat petugas: Terlambat adalah Dipinjam yang sudah lewat batas. */
     protected function statusTampilan(): Attribute
     {
         return Attribute::get(fn (): string => match (true) {
@@ -80,6 +77,3 @@ class Peminjaman extends Model
         });
     }
 }
-=======
-}
->>>>>>> 91d5fd567846ffc7e1c5b140a73bff09579cbb49

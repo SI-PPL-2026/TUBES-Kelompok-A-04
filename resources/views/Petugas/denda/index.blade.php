@@ -1,4 +1,4 @@
-<x-app-layout :nav="config('menu.petugas')" title="Denda - Perpustakaan SMP IT">
+<x-app-layout :nav="config('menu.penjaga')" title="Denda - Perpustakaan SMP IT">
     <div class="w-full max-w-7xl mx-auto">
         @if (session('success'))
             <div class="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
