@@ -11,16 +11,15 @@ class DashboardContohSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(PenggunaSeeder::class);
+        
         DB::transaction(function () {
             $waktu = ['created_at' => now(), 'updated_at' => now()];
             $tgl = fn (int $selisih) => today()->addDays($selisih)->toDateString();
 
-            $petugas = DB::table('pengguna')->insertGetId([
-                'nama_pengguna' => 'Penjaga Uji',
-                'username_pengguna' => 'penjaga_uji',
-                'password_pengguna' => Hash::make(str()->random(32)),
-                'role_pengguna' => 'Penjaga',
-            ]);
+            $petugas = DB::table('pengguna')
+                ->where('username_pengguna', 'penjaga')
+                ->value('id_pengguna');
 
             [$andi, $siti] = array_map(fn ($s) => DB::table('siswa')->insertGetId([
                 'NISN_siswa' => $s[0],
@@ -28,13 +27,13 @@ class DashboardContohSeeder extends Seeder
                 'jenis_kelamin_siswa' => $s[2],
                 'status_siswa' => 'Aktif',
             ]), [
-                ['UJI0001', 'Andi (uji)', 'Laki-laki'],
-                ['UJI0002', 'Siti (uji)', 'Perempuan'],
+                ['10000001', 'Andi Tani', 'Laki-laki'],
+                ['10000002', 'Siti Basori', 'Perempuan'],
             ]);
 
             $fiksi = DB::table('kategori_buku')->insertGetId([
                 'nama_kategori' => 'Fiksi',
-                'deskripsi_kategori' => 'Data uji',
+                'deskripsi_kategori' => '-',
             ]);
 
             $buku = DB::table('buku')->insertGetId([
@@ -51,7 +50,7 @@ class DashboardContohSeeder extends Seeder
                 'status_buku' => 'Tersedia',
                 'tanggal_pembelian' => $tgl(-365),
                 'id_buku' => $buku,
-            ] + $waktu), ['UJI-001', 'UJI-002', 'UJI-003']);
+            ] + $waktu), ['LPAH-001', 'LPAH-002', 'LPAH-003']);
 
             $pinjam = fn (int $siswa, int $idItem, int $mulai, ?int $kembali) => DB::table('peminjaman')->insertGetId([
                 'jenis_peminjaman' => 'Harian',
@@ -71,7 +70,7 @@ class DashboardContohSeeder extends Seeder
             $jenis = fn (string $nama, int $nominal) => DB::table('jenis_denda')->insertGetId([
                 'nama_denda' => $nama,
                 'nominal_denda' => $nominal,
-                'keterangan_denda' => 'Data uji',
+                'keterangan_denda' => '-',
             ]);
 
             $denda = fn (int $idPinjam, int $idJenis, int $jumlah, int $total, bool $lunas) => DB::table('denda')->insert([
